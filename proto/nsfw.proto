@@ -1,0 +1,39 @@
+syntax = "proto3";
+
+package nsfw;
+
+// ---------------- Service ----------------
+service NSFWService {
+  // ตรวจสอบภาพ
+  rpc CheckNSFW (NSFWRequest) returns (NSFWResponse);
+
+  // ตรวจสอบข้อความ (อังกฤษ/ไทย)
+  rpc CheckTextNSFW (TextNSFWRequest) returns (TextNSFWResponse);
+}
+
+// ---------------- Messages ----------------
+
+// Image Request
+message NSFWRequest {
+  bytes image_data = 1;
+}
+
+// Image Response
+message NSFWResponse {
+  float nsfw_score = 1;       // คะแนน NSFW
+  float hentai_score = 2;     // คะแนน Hentai (0.0 ถ้าไม่ใช้)
+  bool is_nsfw = 3;           // True ถ้าเป็น NSFW
+  string category = 4;        // "Safe", "Porn", "Hentai"
+}
+
+// Text Request
+message TextNSFWRequest {
+  string text = 1;
+}
+
+// Text Response
+message TextNSFWResponse {
+  float nsfw_score = 1;       // คะแนนสูงสุดจากโมเดล
+  bool is_nsfw = 2;           // True ถ้าเป็นข้อความ NSFW/คำหยาบ
+  repeated string flags = 3;  // Label ของข้อความที่เกิน threshold
+}

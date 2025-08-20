@@ -1,0 +1,8 @@
+grpcio
+grpcio-tools
+Pillow
+torch
+transformers
+numpy
+matplotlib
+requests
